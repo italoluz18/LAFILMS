@@ -1,0 +1,454 @@
+{
+  "entities": {
+    "AuthorizedEmail": {
+      "title": "AuthorizedEmail",
+      "description": "Lista de e-mails autorizados pelo administrador para operar seus próprios estúdios individuais.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "addedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "notes", "active", "addedBy", "createdAt", "updatedAt"]
+    },
+    "Studio": {
+      "title": "Studio",
+      "description": "Configurações principais do estúdio individual pertencente ao usuário autenticado.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID do proprietário do estúdio.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerEmail": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "ownerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "description": "Nome do estúdio.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "sampleSeeded": {
+          "type": "boolean",
+          "description": "Indica se os dados iniciais de exemplo já foram carregados."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data de criação no servidor."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Data da última atualização no servidor."
+        }
+      },
+      "required": ["ownerId", "name", "sampleSeeded", "createdAt", "updatedAt"]
+    },
+    "Package": {
+      "title": "Package",
+      "description": "Pacote ou serviço pré-definido do catálogo do estúdio.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Estúdio", "Evento", "Casamento", "Empresarial"]
+        },
+        "photosCount": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "videosDescription": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "coverageHours": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "deliveryTimeframe": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "includedDescription": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "defaultPrice": {
+          "type": "number"
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "category",
+        "photosCount",
+        "videosDescription",
+        "coverageHours",
+        "deliveryTimeframe",
+        "includedDescription",
+        "defaultPrice",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Client": {
+      "title": "Client",
+      "description": "Cliente cadastrado no estúdio com contato e observações.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "name", "phone", "email", "notes", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Agendamento de sessão ou evento com pacote contratado, financeiro e entrega de mídias.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "clientPhone": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "packageId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "packageName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "isCustomPackage": {
+          "type": "boolean"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Estúdio", "Evento", "Casamento", "Empresarial"]
+        },
+        "includedItems": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "time": {
+          "type": "string",
+          "pattern": "^\\d{2}:\\d{2}$",
+          "maxLength": 5
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "basePrice": {
+          "type": "number"
+        },
+        "additionAmount": {
+          "type": "number"
+        },
+        "discountAmount": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paidAmount": {
+          "type": "number"
+        },
+        "remainingAmount": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pago", "Entrada Paga", "Pendente"]
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["A fazer", "Em edição", "Entregue"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "clientId",
+        "clientName",
+        "clientPhone",
+        "packageId",
+        "packageName",
+        "isCustomPackage",
+        "category",
+        "includedItems",
+        "date",
+        "time",
+        "location",
+        "basePrice",
+        "additionAmount",
+        "discountAmount",
+        "totalAmount",
+        "paidAmount",
+        "remainingAmount",
+        "paymentStatus",
+        "deliveryStatus",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Registro individual de pagamento ou parcela vinculada a um agendamento.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "clientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amount": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "method": {
+          "type": "string",
+          "enum": ["Pix", "Cartão de Crédito", "Cartão de Débito", "Dinheiro", "Transferência"]
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "bookingId",
+        "clientId",
+        "clientName",
+        "amount",
+        "date",
+        "method",
+        "note",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Registro opcional de despesa do estúdio ou evento.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Equipamento", "Freelancer", "Transporte", "Estúdio", "Marketing", "Outros"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "description",
+        "category",
+        "amount",
+        "date",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/authorizedEmails/{emailId}": {
+      "schema": { "$ref": "#/entities/AuthorizedEmail" },
+      "description": "E-mails autorizados pelo administrador para operar contas individuais no sistema."
+    },
+    "/studios/{studioId}": {
+      "schema": { "$ref": "#/entities/Studio" },
+      "description": "Documento raiz do estúdio individual de cada usuário autorizado."
+    },
+    "/studios/{studioId}/packages/{packageId}": {
+      "schema": { "$ref": "#/entities/Package" },
+      "description": "Catálogo de pacotes e serviços do estúdio."
+    },
+    "/studios/{studioId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/Client" },
+      "description": "Cadastro de clientes do estúdio."
+    },
+    "/studios/{studioId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Agendamentos de sessões e eventos do estúdio."
+    },
+    "/studios/{studioId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Pagamentos e parcelas recebidas nos agendamentos."
+    },
+    "/studios/{studioId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Despesas operacionais opcionais do estúdio."
+    }
+  }
+}
